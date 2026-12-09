@@ -291,14 +291,14 @@ def graficar_transiciones_movilidad_temperatura(
     cols = colores_estrategias(len(nombres))
     for i, nombre in enumerate(nombres):
         ax2.plot(t_vals, props_t[:, i], marker="o", color=cols[i], linewidth=2.1, label=nombre)
-        ax2.axhline(nash_asim[i] * 100.0, color=cols[i], linestyle=":", linewidth=1.1, alpha=0.65)
+        ax2.axhline(nash_asim[i] * 100.0, color=cols[i], linestyle=":", linewidth=1.1, alpha=0.7)
 
-    ax2.axhline(100.0 / len(nombres), color="#64748B", linestyle="--", linewidth=1.1, label="Simetría térmica (33.3 %)")
+    ax2.plot([], [], color="#64748B", linestyle=":", linewidth=1.2, label="Equilibrio de Nash (T → 0)")
     ax2.set_xscale("log")
-    ax2.set_title("Efecto de la Temperatura de Boltzmann (T)", fontsize=11, fontweight="bold", pad=8)
+    ax2.set_title("Ruptura Térmica por Temperatura de Boltzmann (T)", fontsize=11, fontweight="bold", pad=8)
     ax2.set_xlabel("Temperatura T (escala logarítmica)", fontsize=9.5)
     ax2.set_ylabel("Población estacionaria (%)", fontsize=9.5)
-    ax2.set_ylim(0.0, 75.0)
+    ax2.set_ylim(-2.0, 105.0)
     ax2.grid(True, which="both", linestyle=":", alpha=0.35)
 
     ax2_r = ax2.twinx()
@@ -313,11 +313,11 @@ def graficar_transiciones_movilidad_temperatura(
         label="Fronteras activas (%)",
     )
     ax2_r.set_ylabel("Fronteras activas (%)", fontsize=9.5, color="#1E293B")
-    ax2_r.set_ylim(0.0, 85.0)
+    ax2_r.set_ylim(-1.0, 45.0)
 
     h1, l1 = ax2.get_legend_handles_labels()
     h2, l2 = ax2_r.get_legend_handles_labels()
-    ax2.legend(h1 + h2, l1 + l2, loc="upper right", frameon=True, framealpha=0.9, fontsize=8.0)
+    ax2.legend(h1 + h2, l1 + l2, loc="upper left", frameon=True, framealpha=0.92, fontsize=8.0)
 
     fig.suptitle(
         "Parámetros de Mecánica Estadística: Movilidad Crítica y Ruido Térmico",
