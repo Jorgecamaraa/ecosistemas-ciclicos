@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Pruebas y entornos
+.pytest_cache/
+.venv/
+venv/
+.coverage
+
+# Sistema operativo y editor
+.DS_Store
+Thumbs.db
+.vscode/
